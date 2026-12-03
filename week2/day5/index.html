@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A responsive expense tracker to manage income and expenses.">
+
+    <title>Expense Tracker | Manage Your Money</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">Expense<span>Tracker.</span></a>
+            <span class="tagline">Manage your money smartly</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Expense Dashboard</h1>
+                <p>Track your income and expenses in one place.</p>
+            </div>
+            <p class="today" id="todayDate"></p>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <article class="summary-card balance-card">
+                <p>Total Balance</p>
+                <h2 id="balance">₹0.00</h2>
+                <span>Your available balance</span>
+            </article>
+
+            <article class="summary-card">
+                <p>Total Income</p>
+                <h2 class="income-text" id="income">₹0.00</h2>
+                <span>Money received</span>
+            </article>
+
+            <article class="summary-card">
+                <p>Total Expenses</p>
+                <h2 class="expense-text" id="expenses">₹0.00</h2>
+                <span>Money spent</span>
+            </article>
+
+        </section>
+
+        <!-- Add Transaction -->
+        <section class="content-grid">
+
+            <div class="panel form-panel">
+                <h2>Add Transaction</h2>
+                <p class="section-description">
+                    Enter your income or expense details.
+                </p>
+
+                <form id="transactionForm">
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="Example: Monthly salary"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        + Add Transaction
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="panel history-panel">
+
+                <div class="history-header">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p class="section-description">
+                            Your income and expense history.
+                        </p>
+                    </div>
+
+                    <select id="filterType" aria-label="Filter transactions">
+                        <option value="all">All</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expenses</option>
+                    </select>
+                </div>
+
+                <div id="transactionList" class="transaction-list">
+                    <p class="empty-message">No transactions yet. Add your first transaction!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Expense Tracker. Built with HTML, CSS and JavaScript.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
