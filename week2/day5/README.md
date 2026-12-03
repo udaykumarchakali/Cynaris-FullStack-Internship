@@ -48,7 +48,7 @@ day5/
 
 ## Live Demo
 
-Coming soon — GitHub Pages deployment.
+[View Expense Tracker](https://udaykumarchakali.github.io/Cynaris-FullStack-Internship/week2/day5/)
 
 ## Author
 
